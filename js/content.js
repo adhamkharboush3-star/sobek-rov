@@ -32,10 +32,10 @@ window.SOBEK = {
     tagline: 'Underwater robotics engineering team',
     // Shown in the footer and on the spec sheet.
     affiliation: 'Department of Marine and Offshore Engineering, College of Engineering and Technology, Arab Academy for Science, Technology and Maritime Transport (AASTMT)',
-    // [ADD: replace with the real 1200x630 preview image]
-    ogImage: '[ADD: social preview image]',
-    // [ADD: the public domain once the site is deployed]
-    siteUrl: '[ADD: website URL]'
+    // 1200x630 social preview image (absolute, so link previews resolve).
+    ogImage: 'https://adhamkharboush3-star.github.io/sobek-rov/assets/img/og-image.png',
+    // Public site URL.
+    siteUrl: 'https://adhamkharboush3-star.github.io/sobek-rov'
   },
 
   /* ------------------------------------------------------------- contact */
