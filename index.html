@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOBEK ROV — MATE ROV Explorer class underwater vehicle</title>
+<meta name="description" content="SOBEK is an underwater robotics engineering team. SOBEK ROV is a surface-powered, six-thruster MATE ROV Explorer-class vehicle built by the team at AASTMT: 30 m tested depth, Ertalon frame, dual-flange pressure housing.">
+<meta name="theme-color" content="#040D1A">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="index.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SOBEK">
+<meta property="og:title" content="SOBEK ROV — MATE ROV Explorer class underwater vehicle">
+<meta property="og:description" content="A surface-powered, six-thruster Explorer-class ROV built by the SOBEK team: 30 m tested depth, Ertalon frame, dual-flange pressure housing.">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+  /* theme: light is the default, remembered across visits */
+  (function () {
+    try {
+      var t = localStorage.getItem('sobek-theme');
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="SOBEK home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M10.8 12.2c2.9-2.4 7.5-2.4 10.4 0M12.5 16.5c2.2-1.8 4.8-1.8 7 0M14.2 20.5c1-.9 2.6-.9 3.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__text">SOBEK<em>ROV</em></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="index.html" data-nav="index">Home</a></li>
+        <li><a href="engineering.html" data-nav="engineering">Engineering</a></li>
+        <li><a href="testing.html" data-nav="testing">Testing</a></li>
+        <li><a href="gallery.html" data-nav="gallery">Gallery</a></li>
+        <li><a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" title="Switch to dark theme">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 12H2M22 12h-2.2M5.6 5.6 4.1 4.1M19.9 19.9l-1.5-1.5M18.4 5.6l1.5-1.5M4.1 19.9l1.5-1.5"/></svg>
+        <span class="sr-only">Toggle colour theme</span>
+      </button>
+      <a class="btn btn--ghost btn--sm" href="team-sponsors.html#sponsor">Sponsor SOBEK</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-drawer">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-drawer" id="nav-drawer" data-nav-drawer hidden>
+  <a href="index.html" data-nav="index">Home <span>01</span></a>
+  <a href="engineering.html" data-nav="engineering">Engineering <span>02</span></a>
+  <a href="testing.html" data-nav="testing">Testing <span>03</span></a>
+  <a href="gallery.html" data-nav="gallery">Gallery <span>04</span></a>
+  <a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors <span>05</span></a>
+  <a class="btn btn--ghost" href="team-sponsors.html#sponsor">Sponsor SOBEK</a>
+</div>
+
+<main id="main">
+
+  <!-- hero ------------------------------------------------------------- -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__copy">
+        <p class="eyebrow" data-bind="hero.eyebrow">MATE ROV Explorer class</p>
+        <h1>
+          <span data-bind="hero.title">Built to work</span>
+          <span class="accent" data-bind="hero.titleAccent">30 m</span>
+          <span data-bind="hero.titleEnd">down.</span>
+        </h1>
+        <p class="hero__sub" data-bind="hero.lead"></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="engineering.html">
+            Explore the vehicle
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="assets/sobek-rov-spec-sheet.pdf" download>
+            Spec sheet (PDF)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+          </a>
+        </div>
+        <div class="hero__meta" data-render="hero-meta"></div>
+      </div>
+
+      <div class="viewer" data-viewer data-hotspots="off">
+        <div class="viewer__stage" data-stage></div>
+        <div class="viewer__hud">
+          <div class="viewer__tag">Live model <em>sobek-rov.stl</em></div>
+          <div class="viewer__tools">
+            <button class="tool-btn" type="button" data-tool="wireframe" aria-pressed="false" title="Toggle wireframe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3 21 8v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+              <span class="tool-btn__label">Wireframe</span>
+            </button>
+            <button class="tool-btn" type="button" data-tool="rotate" aria-pressed="true" title="Toggle auto-rotate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
+              <span class="tool-btn__label">Rotate</span>
+            </button>
+            <button class="tool-btn" type="button" data-tool="reset" title="Reset camera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 9V4h5"/><path d="M4 4l6 6"/><path d="M20 15v5h-5"/><path d="M20 20l-6-6"/></svg>
+              <span class="tool-btn__label">Reset</span>
+            </button>
+          </div>
+          <div class="viewer__hint">Drag to orbit &middot; scroll to zoom</div>
+          <div class="viewer__readout"><b data-readout-tris>&mdash;</b> triangles</div>
+          <div data-hotspot-layer></div>
+          <div class="viewer__corner-b"></div>
+        </div>
+        <div class="viewer__loading" data-loading>
+          <div class="viewer__loader">
+            <span>Loading vehicle geometry</span>
+            <div class="viewer__bar" data-bar-wrap><i data-bar></i></div>
+          </div>
+        </div>
+        <div class="viewer__fallback" data-fallback>
+          <h4>Model could not be loaded</h4>
+          <p><span data-fallback-msg>The viewer did not start.</span> Expected file: <code>assets/models/sobek-rov.stl</code>.</p>
+          <label class="file-btn">
+            Open a local STL
+            <input type="file" accept=".stl,model/stl" data-file-input>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- stats ------------------------------------------------------------ -->
+  <section class="section--tight" aria-label="Vehicle key figures">
+    <div class="wrap">
+      <div class="stat-strip" data-render="stats"></div>
+    </div>
+  </section>
+
+  <!-- the vehicle ------------------------------------------------------ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The vehicle</p>
+        <h2>Four decisions that define SOBEK ROV</h2>
+        <p class="lead">Every part of the vehicle answers a mission requirement: hold position in moving water, stay dry at depth, and give the pilot a clear view of what the gripper is doing.</p>
+      </div>
+
+      <div class="grid grid--4">
+        <article class="card reveal">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16v10H4z"/><path d="M4 11h16M9 7v10M15 7v10"/></svg>
+          </div>
+          <h3>Ertalon frame</h3>
+          <p>A precision-machined Ertalon (nylon) frame bolted with heavy-duty steel angle brackets. Stiff where the thruster arms need it, and immune to the corrosion an aluminium frame would suffer in chlorinated or salt water.</p>
+          <div class="card__meta"><span>Structure</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v16.8M3.6 12h16.8"/><circle cx="12" cy="12" r="3.2"/></svg>
+          </div>
+          <h3>Dual-flange housing</h3>
+          <p>A custom cylindrical Ertalon enclosure with a front clear acrylic dome. Two flanges, 14 cm inner and 18 cm outer diameter, sealed by custom silicone gaskets under 16 M4 stainless bolts.</p>
+          <div class="card__meta"><span>Sealing</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="6"/><path d="M12 6v12M6 12h12M8 8l8 8M16 8l-8 8"/></svg>
+          </div>
+          <h3>Six thrusters</h3>
+          <p>6 &times; ApisQueen U2 brushless underwater thrusters give multi-axis control and precise station-keeping, which is what lets the pilot hold the vehicle still while the gripper works.</p>
+          <div class="card__meta"><span>Propulsion</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 9h6v6H9zM2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></svg>
+          </div>
+          <h3>Pixhawk + Raspberry Pi</h3>
+          <p>A Pixhawk runs the vehicle controller while a Raspberry Pi companion computer handles vision processing and telemetry. Power comes down the tether, so there is no battery to drain mid-mission.</p>
+          <div class="card__meta"><span>Control</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- competitions ----------------------------------------------------- -->
+  <section class="section section--line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Competitions</p>
+        <h2>Three competitions, one flagship</h2>
+        <p class="lead">SOBEK competes in the MATE ROV Explorer and Ranger classes and in RoboBoat. The Explorer vehicle is the flagship: it carries the deepest mission set and the most engineering hours.</p>
+      </div>
+      <div class="grid grid--3" data-render="competitions"></div>
+      <p class="mt-m"><a class="link-arrow" href="#compare">Compare all three vehicles
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- comparison ------------------------------------------------------ -->
+  <section class="section section--line" id="compare">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Comparison</p>
+        <h2>Explorer, Ranger and RoboBoat side by side</h2>
+        <p data-comparison-intro></p>
+      </div>
+      <div data-render="comparison"></div>
+      <p class="note mt-m">Explorer figures are confirmed. Ranger and RoboBoat cells are placeholders until the team fills them in <span class="mono">js/content.js</span>.</p>
+    </div>
+  </section>
+
+  <!-- sponsor band ----------------------------------------------------- -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="band reveal">
+        <div>
+          <p class="eyebrow">Sponsorship</p>
+          <h2>Put your name on a vehicle that gets wet</h2>
+          <p class="mt-s">The team is hosted by the Department of Marine and Offshore Engineering at AASTMT. Sponsorship pays for thrusters, machining, sealing materials and the trip to competition, and every partner is credited on the vehicle and on this site.</p>
+        </div>
+        <div class="band__actions">
+          <a class="btn btn--primary" href="team-sponsors.html#sponsor">Sponsor SOBEK</a>
+          <a class="btn btn--ghost" href="sponsor-kit.html">Sponsorship kit</a>
+          <a class="btn btn--quiet" href="team-sponsors.html">Meet the team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="index.html" aria-label="SOBEK home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M10.8 12.2c2.9-2.4 7.5-2.4 10.4 0M12.5 16.5c2.2-1.8 4.8-1.8 7 0M14.2 20.5c1-.9 2.6-.9 3.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">SOBEK<em>ROV</em></span>
+      </a>
+      <p>Underwater robotics engineering team. MATE ROV Explorer and Ranger classes, plus RoboBoat.</p>
+    </div>
+    <div class="footer">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="engineering.html">Engineering</a></li>
+        <li><a href="testing.html">Testing</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="assets/sobek-rov-spec-sheet.pdf" download>Spec sheet (PDF)</a></li>
+        <li><a href="sponsor-kit.html">Sponsorship kit</a></li>
+        <li><a href="assets/sobek-sponsor-kit.pdf" download>Sponsorship kit (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="footer">
+      <h4>Team</h4>
+      <ul>
+        <li><a href="team-sponsors.html">Leadership</a></li>
+        <li><a href="team-sponsors.html#academic">Academic sponsor</a></li>
+        <li><a href="team-sponsors.html#sponsor">Sponsorship</a></li>
+        <li><a href="team-sponsors.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer">
+      <h4>Direct contact</h4>
+      <div class="contact-list" data-render="contact-links"></div>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <p>&copy; <span data-year>2026</span> SOBEK. All rights reserved.</p>
+    <p>Site built for judges, sponsors and the team.</p>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/stl-viewer.js"></script>
+</body>
+</html>

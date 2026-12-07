@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering - SOBEK ROV subsystems and architecture</title>
+<meta name="description" content="SOBEK ROV engineering: Ertalon frame, dual-flange pressure housing with acrylic dome, 6 x ApisQueen U2 thrusters, Pixhawk and Raspberry Pi control, full specification tables and a simulated pilot telemetry HUD.">
+<meta name="theme-color" content="#040D1A">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="engineering.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SOBEK">
+<meta property="og:title" content="Engineering - SOBEK ROV subsystems and architecture">
+<meta property="og:description" content="SOBEK ROV engineering: Ertalon frame, dual-flange pressure housing with acrylic dome, 6 x ApisQueen U2 thrusters, Pixhawk and Raspberry Pi control, full specification tables and a simulated pilot telemetry HUD.">
+<meta property="og:image" content="assets/img/og-image.png">
+<script>
+  /* theme: light is the default, remembered across visits */
+  (function () {
+    try {
+      var t = localStorage.getItem('sobek-theme');
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="engineering">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="SOBEK home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M10.8 12.2c2.9-2.4 7.5-2.4 10.4 0M12.5 16.5c2.2-1.8 4.8-1.8 7 0M14.2 20.5c1-.9 2.6-.9 3.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__text">SOBEK<em>ROV</em></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="index.html" data-nav="index">Home</a></li>
+        <li><a href="engineering.html" data-nav="engineering">Engineering</a></li>
+        <li><a href="testing.html" data-nav="testing">Testing</a></li>
+        <li><a href="gallery.html" data-nav="gallery">Gallery</a></li>
+        <li><a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" title="Switch to dark theme">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 12H2M22 12h-2.2M5.6 5.6 4.1 4.1M19.9 19.9l-1.5-1.5M18.4 5.6l1.5-1.5M4.1 19.9l1.5-1.5"/></svg>
+        <span class="sr-only">Toggle colour theme</span>
+      </button>
+      <a class="btn btn--ghost btn--sm" href="team-sponsors.html#sponsor">Sponsor SOBEK</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-drawer">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-drawer" id="nav-drawer" data-nav-drawer hidden>
+  <a href="index.html" data-nav="index">Home <span>01</span></a>
+  <a href="engineering.html" data-nav="engineering">Engineering <span>02</span></a>
+  <a href="testing.html" data-nav="testing">Testing <span>03</span></a>
+  <a href="gallery.html" data-nav="gallery">Gallery <span>04</span></a>
+  <a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors <span>05</span></a>
+  <a class="btn btn--ghost" href="team-sponsors.html#sponsor">Sponsor SOBEK</a>
+</div>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / <span>Engineering</span></p>
+      <h1>Engineering, mechanical and electronics architecture</h1>
+      <p class="lead">SOBEK ROV is built around one idea: keep the electronics dry and the pilot in control. Everything else - the frame, the thrusters, the payload - follows from that.</p>
+      <nav class="section-index" aria-label="On this page">
+        <a href="#annotated">Annotated vehicle</a>
+        <a href="#specifications">Specifications</a>
+        <a href="#power">Power and signal</a>
+        <a href="#telemetry">Pilot telemetry</a>
+        <a href="#notes">Design notes</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" id="annotated">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Annotated vehicle</p>
+        <h2>Six subsystems, one hull</h2>
+        <p class="lead">Select a subsystem to light it up on the model. The markers sit on the real geometry of the vehicle.</p>
+      </div>
+      <div class="split">
+      <div class="viewer" data-viewer data-hotspots="on">
+        <div class="viewer__stage" data-stage></div>
+        <div class="viewer__hud">
+          <div class="viewer__tag">Annotated model <em>sobek-rov.stl</em></div>
+          <div class="viewer__tools">
+            <button class="tool-btn" type="button" data-tool="wireframe" aria-pressed="false" title="Toggle wireframe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3 21 8v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+              <span class="tool-btn__label">Wireframe</span>
+            </button>
+            <button class="tool-btn" type="button" data-tool="rotate" aria-pressed="true" title="Toggle auto-rotate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
+              <span class="tool-btn__label">Rotate</span>
+            </button>
+            <button class="tool-btn" type="button" data-tool="reset" title="Reset camera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 9V4h5"/><path d="M4 4l6 6"/><path d="M20 15v5h-5"/><path d="M20 20l-6-6"/></svg>
+              <span class="tool-btn__label">Reset</span>
+            </button>
+          </div>
+          <div class="viewer__hint">Drag to orbit &middot; select a subsystem</div>
+          <div class="viewer__readout"><b data-readout-tris>&mdash;</b> triangles</div>
+          <div data-hotspot-layer></div>
+          <div class="viewer__corner-b"></div>
+        </div>
+        <div class="viewer__loading" data-loading>
+          <div class="viewer__loader">
+            <span>Loading vehicle geometry</span>
+            <div class="viewer__bar" data-bar-wrap><i data-bar></i></div>
+          </div>
+        </div>
+        <div class="viewer__fallback" data-fallback>
+          <h4>Model could not be loaded</h4>
+          <p><span data-fallback-msg>The viewer did not start.</span> Expected file: <code>assets/models/sobek-rov.stl</code>.</p>
+          <label class="file-btn">
+            Open a local STL
+            <input type="file" accept=".stl,model/stl" data-file-input>
+          </label>
+        </div>
+      </div>
+        <div class="subsys-list" data-render="subsys-list"></div>
+      </div>
+      <p class="note mt-m">Model: merged assembly of the SOBEK ROV supplied by the team. Markers are spatial, not a parts breakdown.</p>
+    </div>
+  </section>
+
+  <section class="section section--line" id="specifications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Specifications</p>
+        <h2>Full technical specification</h2>
+        <p class="lead">Every figure below is a measured or specified value for the current vehicle. Anything the team has not confirmed yet is marked as a placeholder rather than guessed.</p>
+      </div>
+      <div class="grid grid--2" data-render="spec-tables"></div>
+      <div class="mt-l">
+        <a class="btn btn--ghost" href="assets/sobek-rov-spec-sheet.pdf" download>
+          Download spec sheet (PDF)
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="power">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Power and signal</p>
+        <h2>Surface tether to thrusters</h2>
+        <p class="lead">Power is generated on the surface and sent down the tether. Onboard, the Pixhawk and the Raspberry Pi split the work: one flies the vehicle, the other handles vision and telemetry.</p>
+      </div>
+
+      <figure class="flow reveal" aria-label="Power and signal flow from the surface through the tether to the thrusters and payload">
+        <div class="flow__stage">
+          <div class="flow__stage-head">Surface <span>01</span></div>
+          <div class="flow__node">
+            <b>Surface power supply</b>
+            <small>[ADD: supply specification]</small>
+          </div>
+          <div class="flow__node">
+            <b>Pilot station</b>
+            <small>Topside control and telemetry</small>
+          </div>
+        </div>
+        <div class="flow__arrow"><em>Tether</em></div>
+        <div class="flow__stage flow__stage--accent">
+          <div class="flow__stage-head">Onboard <span>02</span></div>
+          <div class="flow__node flow__node--cyan">
+            <b>Pixhawk</b>
+            <small>Vehicle controller</small>
+          </div>
+          <div class="flow__node flow__node--cyan">
+            <b>Raspberry Pi</b>
+            <small>Vision processing and telemetry</small>
+          </div>
+        </div>
+        <div class="flow__arrow"><em>Drive and data</em></div>
+        <div class="flow__stage">
+          <div class="flow__stage-head">Effectors <span>03</span></div>
+          <div class="flow__node flow__node--branch">
+            <b>6 &times; ApisQueen U2</b>
+            <small>Brushless underwater thrusters</small>
+          </div>
+          <div class="flow__node flow__node--branch">
+            <b>Payload and sensors</b>
+            <small>Gripper, 2 cameras, 2 lights, depth and compass</small>
+          </div>
+        </div>
+      </figure>
+      <p class="flow__note">Surface tether &rarr; Pixhawk + Raspberry Pi &rarr; 6 &times; ApisQueen U2 thrusters and payload.</p>
+    </div>
+  </section>
+
+  <section class="section section--line" id="telemetry">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pilot telemetry</p>
+        <h2>What the pilot watches</h2>
+        <p class="lead">The layout the pilot works from: depth against the 30 m tested limit, heading, per-thruster output and the camera view. This panel is a simulation built for the site - it is not live vehicle data.</p>
+      </div>
+
+      <div class="hud reveal" data-telemetry>
+        <div class="hud__top">
+          <span>Pilot telemetry &middot; <b>simulation</b></span>
+          <span>Illustrative values only &middot; not recorded flight data</span>
+          <button class="tool-btn" type="button" data-tm-toggle aria-pressed="false">Pause sim</button>
+        </div>
+        <div class="hud__grid">
+          <div class="hud__col">
+            <div class="hud-panel">
+              <div class="hud-panel__label"><span>Depth</span><b>0 - 30 m</b></div>
+              <div class="depth">
+                <div data-gauge-depth></div>
+                <div>
+                  <div class="depth__num"><span data-tm-depth>0.0</span><span>m</span></div>
+                  <div class="depth__cap">Tested limit 30 m</div>
+                </div>
+              </div>
+            </div>
+            <div class="hud-panel">
+              <div class="hud-panel__label"><span>Heading</span><b data-tm-heading-card>N</b></div>
+              <div class="compass">
+                <div data-gauge-compass></div>
+                <div class="compass__num"><span data-tm-heading>000</span><span>&deg;</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="hud__col">
+            <div class="hud-panel">
+              <div class="hud-panel__label"><span>Thruster output</span><b>6 &times; ApisQueen U2</b></div>
+              <div class="thrusters">
+                <div class="thruster" data-thruster><div class="thruster__bar"><i></i></div><div class="thruster__name">T1 <span data-out>00</span></div></div>
+                <div class="thruster" data-thruster><div class="thruster__bar"><i></i></div><div class="thruster__name">T2 <span data-out>00</span></div></div>
+                <div class="thruster" data-thruster><div class="thruster__bar"><i></i></div><div class="thruster__name">T3 <span data-out>00</span></div></div>
+                <div class="thruster" data-thruster><div class="thruster__bar"><i></i></div><div class="thruster__name">T4 <span data-out>00</span></div></div>
+                <div class="thruster" data-thruster><div class="thruster__bar"><i></i></div><div class="thruster__name">T5 <span data-out>00</span></div></div>
+                <div class="thruster" data-thruster><div class="thruster__bar"><i></i></div><div class="thruster__name">T6 <span data-out>00</span></div></div>
+              </div>
+            </div>
+            <div class="hud-panel">
+              <div class="hud-panel__label"><span>Camera feed</span><b>simulated</b></div>
+              <div class="feed">
+                <canvas data-feed></canvas>
+                <div class="feed__badge">REC</div>
+                <div class="feed__note">Sim feed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hud__foot">Simulation for illustration. Real mission telemetry comes from the Pixhawk and Raspberry Pi over the tether during a run.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="notes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Design notes</p>
+        <h2>Why it is built this way</h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card reveal">
+          <h3>Nylon instead of aluminium</h3>
+          <p>Ertalon machines cleanly, takes a thread, and does not corrode in chlorinated pool water or in salt water. That matters for a frame that gets assembled and disassembled every season, and for a team that machines its own parts.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Two flanges, one bolt pattern</h3>
+          <p>A cylindrical housing needs a removable end for the electronics. Two flanges give a flat, predictable sealing face at both ends, and 16 M4 stainless bolts spread the load evenly across the custom silicone gaskets.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Surface power, no battery</h3>
+          <p>Running power down the tether removes battery mass and charge anxiety from a run: the vehicle keeps thrust as long as the surface supply is on. The trade is tether drag, which is part of why the six thrusters are set up for multi-axis control rather than speed alone.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="index.html" aria-label="SOBEK home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M10.8 12.2c2.9-2.4 7.5-2.4 10.4 0M12.5 16.5c2.2-1.8 4.8-1.8 7 0M14.2 20.5c1-.9 2.6-.9 3.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">SOBEK<em>ROV</em></span>
+      </a>
+      <p>Underwater robotics engineering team. MATE ROV Explorer and Ranger classes, plus RoboBoat.</p>
+    </div>
+    <div class="footer">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="engineering.html">Engineering</a></li>
+        <li><a href="testing.html">Testing</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="assets/sobek-rov-spec-sheet.pdf" download>Spec sheet (PDF)</a></li>
+        <li><a href="sponsor-kit.html">Sponsorship kit</a></li>
+        <li><a href="assets/sobek-sponsor-kit.pdf" download>Sponsorship kit (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="footer">
+      <h4>Team</h4>
+      <ul>
+        <li><a href="team-sponsors.html">Leadership</a></li>
+        <li><a href="team-sponsors.html#academic">Academic sponsor</a></li>
+        <li><a href="team-sponsors.html#sponsor">Sponsorship</a></li>
+        <li><a href="team-sponsors.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer">
+      <h4>Direct contact</h4>
+      <div class="contact-list" data-render="contact-links"></div>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <p>&copy; <span data-year>2026</span> SOBEK. All rights reserved.</p>
+    <p>Site built for judges, sponsors and the team.</p>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/stl-viewer.js"></script>
+<script src="js/telemetry-sim.js"></script>
+</body>
+</html>

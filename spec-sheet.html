@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOBEK ROV — technical specification sheet</title>
+<meta name="description" content="One-page technical specification sheet for the SOBEK ROV, MATE ROV Explorer class.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<style>
+  @page { size: A4; margin: 14mm 14mm 12mm; }
+  :root { --ink: #0a192f; --cyan: #0077b6; --line: #d6e2ec; --muted: #5b7089; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px;
+    background: #eef3f8; color: var(--ink);
+    font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.45;
+  }
+  .sheet { width: 210mm; min-height: 280mm; margin: 0 auto; background: #fff; padding: 16mm 15mm; box-shadow: 0 10px 40px rgba(10,25,47,.14); }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 34px; height: 34px; color: var(--cyan); }
+  .brand b { font-size: 17pt; letter-spacing: .28em; font-weight: 700; }
+  .brand small { display: block; font-size: 7pt; letter-spacing: .22em; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+  .doc { text-align: right; font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .doc b { display: block; color: var(--ink); font-size: 9pt; letter-spacing: .1em; margin-bottom: 3px; }
+  h1 { font-size: 22pt; letter-spacing: -.02em; margin: 18px 0 4px; }
+  .sub { color: var(--muted); font-size: 9.5pt; margin: 0 0 16px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 18px; }
+  .fact { border: 1px solid var(--line); border-top: 2px solid var(--cyan); padding: 8px 10px; }
+  .fact b { display: block; font-size: 13pt; letter-spacing: -.01em; }
+  .fact span { font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  h2 { font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  td, th { text-align: left; padding: 4px 0; border-bottom: 1px solid #edf2f7; vertical-align: top; }
+  th { width: 40%; font-weight: 400; color: var(--muted); font-size: 8pt; }
+  td { font-weight: 500; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 7pt; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+  .ph { color: #a16207; border-bottom: 1px dashed #d6a94a; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9z"/>
+        <path d="M10.8 12.2c2.9-2.4 7.5-2.4 10.4 0M12.5 16.5c2.2-1.8 4.8-1.8 7 0M14.2 20.5c1-.9 2.6-.9 3.6 0" stroke-linecap="round"/>
+      </svg>
+      <div><b>SOBEK</b><small>Underwater robotics engineering team</small></div>
+    </div>
+    <div class="doc"><b>Technical specification</b>SOBEK ROV &middot; MATE ROV Explorer class</div>
+  </header>
+
+  <h1>SOBEK ROV</h1>
+  <p class="sub">Surface-powered, six-thruster Explorer-class remotely operated vehicle.</p>
+
+  <div class="facts">
+    <div class="fact"><b>30 m</b><span>Max tested depth</span></div>
+    <div class="fact"><b>40 &times; 26 &times; 21 cm</b><span>L &times; W &times; H</span></div>
+    <div class="fact"><b>7.5 kg</b><span>Total mass</span></div>
+    <div class="fact"><b>6 &times;</b><span>ApisQueen U2 thrusters</span></div>
+  </div>
+
+  <div class="two" id="tables"></div>
+
+  <h2>Team and academic sponsor</h2>
+  <div class="two">
+    <table>
+      <tbody id="team"></tbody>
+    </table>
+    <table>
+      <tbody id="sponsor"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>SOBEK &middot; Department of Marine and Offshore Engineering, AASTMT</span>
+    <span>Contact: <span id="contact">[ADD: team email]</span></span>
+  </footer>
+</div>
+
+<script src="js/content.js"></script>
+<script>
+(function () {
+  var C = window.SOBEK || {};
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmt(s) {
+    return esc(s).replace(/\[ADD:[^\]]*\]/g, function (m) { return '<span class="ph">' + m + '</span>'; });
+  }
+  var groups = (C.vehicle && C.vehicle.specGroups) || [];
+  var host = document.getElementById('tables');
+  host.innerHTML = groups.map(function (g) {
+    return '<div><h2>' + fmt(g.title) + '</h2><table><tbody>' +
+      g.rows.map(function (r) {
+        return '<tr><th scope="row">' + fmt(r[0]) + '</th><td>' + fmt(r[1]) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }).join('');
+
+  var team = (C.team && C.team.leadership) || [];
+  document.getElementById('team').innerHTML = team.map(function (p) {
+    return '<tr><th scope="row">' + fmt(p.role) + '</th><td>' + fmt(p.name) + '</td></tr>';
+  }).join('');
+
+  var a = (C.team && C.team.academic) || {};
+  var sup = (C.team && C.team.supervision) || [];
+  document.getElementById('sponsor').innerHTML =
+    '<tr><th scope="row">Academic sponsor</th><td>' + fmt(a.org) + '</td></tr>' +
+    '<tr><th scope="row">Department</th><td>' + fmt(a.department) + '</td></tr>' +
+    sup.map(function (s) { return '<tr><th scope="row">' + fmt(s.role) + '</th><td>' + fmt(s.name) + '</td></tr>'; }).join('');
+
+  if (C.contact && C.contact.email) {
+    document.getElementById('contact').innerHTML = fmt(C.contact.email);
+  }
+})();
+</script>
+</body>
+</html>

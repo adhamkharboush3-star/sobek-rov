@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOBEK — sponsorship kit</title>
+<meta name="description" content="Sponsorship kit for SOBEK, an underwater robotics team at AASTMT building a MATE ROV Explorer-class vehicle.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<style>
+  @page { size: A4; margin: 13mm 13mm 11mm; }
+  :root {
+    --ink: #0a192f; --cyan: #0077b6; --accent: #38bdf8;
+    --line: #d6e2ec; --soft: #edf2f7; --muted: #52677e;
+    --tint: #f2f8fd;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; padding: 26px 20px 40px;
+    background: #eef3f8; color: var(--ink);
+    font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10.2pt; line-height: 1.5;
+  }
+  .bar { max-width: 210mm; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bar p { margin: 0; font-size: 8.5pt; color: #52677e; }
+  .bar .acts { display: flex; gap: 8px; }
+  .bar a, .bar button {
+    font: 500 8.5pt/1 'Inter', Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    padding: 9px 14px; border-radius: 3px; border: 1px solid var(--cyan); background: #fff;
+    color: var(--cyan); text-decoration: none; cursor: pointer;
+  }
+  .bar a.primary { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+
+  .sheet {
+    width: 210mm; margin: 0 auto 22px; background: #fff;
+    padding: 15mm 15mm 13mm; box-shadow: 0 10px 40px rgba(10,25,47,.13);
+    position: relative;
+  }
+  header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 11px; border-bottom: 2px solid var(--ink); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 34px; height: 34px; color: var(--cyan); }
+  .brand b { font-size: 16pt; letter-spacing: .28em; font-weight: 700; }
+  .brand small { display: block; font-size: 6.8pt; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+  .doc { text-align: right; font-size: 7.2pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .doc b { display: block; color: var(--ink); font-size: 8.6pt; letter-spacing: .1em; margin-bottom: 3px; }
+
+  h1 { font-size: 25pt; letter-spacing: -.02em; line-height: 1.08; margin: 16px 0 6px; }
+  h1 em { font-style: normal; color: var(--cyan); }
+  .sub { color: var(--muted); font-size: 10pt; margin: 0 0 14px; max-width: 150mm; }
+  .lede { font-size: 10pt; margin: 0 0 14px; max-width: 165mm; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 0 0 16px; }
+  .fact { border: 1px solid var(--line); border-top: 2px solid var(--accent); padding: 7px 9px; }
+  .fact b { display: block; font-size: 12pt; letter-spacing: -.01em; }
+  .fact span { font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  h2 { font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); margin: 15px 0 7px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  ul { margin: 0; padding-left: 15px; }
+  li { margin-bottom: 3px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+  table.tiers { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  table.tiers th {
+    text-align: left; font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500; padding: 0 10px 6px 0; border-bottom: 1px solid var(--line);
+  }
+  table.tiers td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--soft); vertical-align: top; }
+  table.tiers tr:last-child td { border-bottom: 0; }
+  .tier-name { font-size: 10pt; font-weight: 600; display: block; }
+  .tier-kick { font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); display: block; margin-top: 3px; }
+  .tier-fee { font-size: 9pt; color: var(--ink); font-weight: 500; }
+  .tier-focus { font-size: 8.4pt; color: var(--muted); margin: 4px 0 0; }
+  .tier-benefits { margin: 0; padding-left: 13px; font-size: 8.4pt; }
+  .tier-benefits li { margin-bottom: 2px; }
+
+  .callout { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--tint); padding: 10px 13px; font-size: 8.8pt; margin: 12px 0 0; }
+  .callout b { display: block; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
+
+  .contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 20px; font-size: 9pt; }
+  .contact div { border-bottom: 1px solid var(--soft); padding-bottom: 5px; }
+  .contact .lbl { display: block; font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+  footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 6.8pt; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+  .ph { color: #9a5b06; border-bottom: 1px dashed #d6a94a; background: #fdf6e7; padding: 0 2px; }
+  .page-break { page-break-before: always; break-before: page; }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 9.8pt; }
+    .bar { display: none !important; }
+    .sheet { box-shadow: none; width: auto; margin: 0; padding: 0; }
+    .page-break { page-break-before: always; break-before: page; }
+    table.tiers td, .fact, .callout { break-inside: avoid; }
+  }
+  @media (max-width: 720px) {
+    body { padding: 14px 10px 30px; font-size: 11pt; }
+    header.top { flex-direction: column; gap: 10px; }
+    .doc { text-align: left; }
+    .brand small { font-size: 6.4pt; }
+    .sheet { width: auto; padding: 18px 16px 20px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .cols, .contact { grid-template-columns: 1fr; }
+    h1 { font-size: 20pt; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <p>Print-ready A4 &middot; two pages &middot; colours and rules are set for print</p>
+  <div class="acts">
+    <a class="primary" href="assets/sobek-sponsor-kit.pdf">Download PDF</a>
+    <button type="button" onclick="window.print()">Print this page</button>
+  </div>
+</div>
+
+<!-- page 1 ------------------------------------------------------------ -->
+<div class="sheet">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9z"/>
+        <path d="M10.8 12.2c2.9-2.4 7.5-2.4 10.4 0M12.5 16.5c2.2-1.8 4.8-1.8 7 0M14.2 20.5c1-.9 2.6-.9 3.6 0" stroke-linecap="round"/>
+      </svg>
+      <div><b>SOBEK</b><small>Underwater robotics engineering team</small></div>
+    </div>
+    <div class="doc"><b>Sponsorship proposal</b>SOBEK ROV &middot; MATE ROV Explorer class</div>
+  </header>
+
+  <h1>Put your name on a vehicle that <em>works underwater</em>.</h1>
+  <p class="sub">SOBEK is a student underwater robotics team at the Arab Academy for Science, Technology and Maritime Transport. We design, machine and pilot our own ROV, and we take it to the MATE ROV competition.</p>
+  <p class="lede" id="lede">Sponsorship pays for the hardware that turns a design on a screen into a vehicle that survives a pool. Every contribution is spent on parts, machining and getting the team to the competition.</p>
+
+  <div class="facts">
+    <div class="fact"><b>30 m</b><span>Max tested depth</span></div>
+    <div class="fact"><b>40 &times; 26 &times; 21 cm</b><span>L &times; W &times; H</span></div>
+    <div class="fact"><b>7.5 kg</b><span>Total mass</span></div>
+    <div class="fact"><b>6 &times;</b><span>ApisQueen U2 thrusters</span></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>What the vehicle is</h2>
+      <p style="margin:0;font-size:9pt">A surface-powered, six-thruster Explorer-class ROV. A precision-machined Ertalon frame carries a dual-flange Ertalon pressure housing sealed behind an acrylic dome with silicone gaskets and sixteen M4 bolts. Inside: Pixhawk control and a Raspberry Pi companion. Underneath: one mechanical gripper, two HD cameras, two LED lights, a depth sensor and a digital compass. Power and telemetry run down the tether from the surface.</p>
+    </div>
+    <div>
+      <h2>Where the money goes</h2>
+      <ul id="funds"></ul>
+    </div>
+  </div>
+
+  <h2>Competition and reach</h2>
+  <div class="cols">
+    <div>
+      <p style="margin:0;font-size:9pt">Our season is built around the MATE ROV competition: a mission-based challenge in which the vehicle has to fly, sense, grip and report while the judges watch. SOBEK also builds for the Ranger class and RoboBoat, so one partnership reaches three programmes.</p>
+    </div>
+    <div>
+      <ul id="reach"></ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Why it is worth backing</b>
+    A student ROV is one of the few projects where every engineering decision is visible: the frame is machined here, the housing is sealed here, and the pilot who flies it is the person who built it. Sponsors get their name on a vehicle that competes, and a direct line to the students who designed it.
+  </div>
+
+  <footer>
+    <span>SOBEK &middot; Department of Marine and Offshore Engineering, AASTMT</span>
+    <span>Page 1 of 2</span>
+  </footer>
+</div>
+
+<!-- page 2 ------------------------------------------------------------ -->
+<div class="sheet page-break">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M16 2.4 27.4 9v14L16 29.6 4.6 23V9z"/>
+        <path d="M10.8 12.2c2.9-2.4 7.5-2.4 10.4 0M12.5 16.5c2.2-1.8 4.8-1.8 7 0M14.2 20.5c1-.9 2.6-.9 3.6 0" stroke-linecap="round"/>
+      </svg>
+      <div><b>SOBEK</b><small>Underwater robotics engineering team</small></div>
+    </div>
+    <div class="doc"><b>Partnership tiers</b>SOBEK ROV &middot; MATE ROV Explorer class</div>
+  </header>
+
+  <h1 style="font-size:20pt;margin-top:14px">Partnership tiers</h1>
+  <p class="sub" id="tierNote">Three ways to back the team. Each one puts your name in front of the people who judge the vehicle, and each one is tied to something you can see on it.</p>
+
+  <table class="tiers">
+    <thead>
+      <tr><th style="width:26%">Tier</th><th style="width:22%">Contribution</th><th style="width:52%">What you get</th></tr>
+    </thead>
+    <tbody id="tiers"></tbody>
+  </table>
+
+  <h2>Current partners</h2>
+  <p style="margin:0;font-size:9pt" id="partners">Academic sponsor: <span class="ph">[ADD: confirm partner listing]</span>. Commercial partners appear here once confirmed.</p>
+
+  <h2>Talk to the team</h2>
+  <div class="contact" id="contact"></div>
+
+  <div class="callout" style="margin-top:14px">
+    <b>What we need from you</b>
+    A one-line reply saying which tier interests you, and the name and logo file you want on the vehicle. We handle the rest: placement on the hull, credit in the technical report and the site, and a debrief at the end of the season.
+  </div>
+
+  <footer>
+    <span>SOBEK &middot; Department of Marine and Offshore Engineering, AASTMT</span>
+    <span>Page 2 of 2</span>
+  </footer>
+</div>
+
+<script src="js/content.js"></script>
+<script>
+(function () {
+  var C = window.SOBEK || {};
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmt(s) {
+    return esc(s).replace(/\[ADD:[^\]]*\]/g, function (m) { return '<span class="ph">' + m + '</span>'; });
+  }
+  var sp = C.sponsors || {};
+
+  if (sp.intro) document.getElementById('lede').innerHTML = fmt(sp.intro);
+
+  document.getElementById('funds').innerHTML = (sp.funds || []).map(function (f) {
+    return '<li>' + fmt(f) + '</li>';
+  }).join('');
+
+  var reach = [
+    'MATE ROV Explorer class, the flagship programme',
+    'MATE ROV Ranger class, a second student team',
+    'RoboBoat, an autonomous surface vessel programme',
+    '[ADD: competitions entered this season]',
+    '[ADD: audience or event footfall]'
+  ];
+  document.getElementById('reach').innerHTML = reach.map(function (r) { return '<li>' + fmt(r) + '</li>'; }).join('');
+
+  var tiers = sp.tiers || [];
+  document.getElementById('tiers').innerHTML = tiers.map(function (t) {
+    return '<tr>' +
+      '<td><span class="tier-name">' + fmt(t.name) + '</span>' +
+        (t.kicker ? '<span class="tier-kick">' + fmt(t.kicker) + '</span>' : '') +
+        (t.focus ? '<p class="tier-focus">' + fmt(t.focus) + '</p>' : '') + '</td>' +
+      '<td><span class="tier-fee">' + fmt(t.fee) + '</span></td>' +
+      '<td><ul class="tier-benefits">' + (t.benefits || []).map(function (b) { return '<li>' + fmt(b) + '</li>'; }).join('') + '</ul></td>' +
+    '</tr>';
+  }).join('');
+
+  if (sp.note) document.getElementById('tierNote').innerHTML = fmt(sp.note);
+
+  var c = C.contact || {};
+  var rows = [
+    ['Team email', c.email || '[ADD: team email]'],
+    ['Instagram', '[ADD: Instagram handle]'],
+    ['LinkedIn', '[ADD: LinkedIn page]'],
+    ['Academic sponsor', (C.team && C.team.academic && C.team.academic.org) || '[ADD: academic sponsor]']
+  ];
+  document.getElementById('contact').innerHTML = rows.map(function (r) {
+    return '<div><span class="lbl">' + esc(r[0]) + '</span>' + fmt(r[1]) + '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
