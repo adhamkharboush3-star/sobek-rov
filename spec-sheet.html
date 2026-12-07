@@ -91,7 +91,7 @@
 
   <footer>
     <span>SOBEK &middot; Department of Marine and Offshore Engineering, AASTMT</span>
-    <span>Contact: <span id="contact">[ADD: team email]</span></span>
+    <span id="contact-row" hidden>Contact: <span id="contact"></span></span>
   </footer>
 </div>
 
@@ -102,32 +102,45 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function fmt(s) {
-    return esc(s).replace(/\[ADD:[^\]]*\]/g, function (m) { return '<span class="ph">' + m + '</span>'; });
+  var PH_RE = /\[ADD:[^\]]*\]/;
+  function clean(s) {
+    if (s == null) return '';
+    s = String(s);
+    if (PH_RE.test(s)) {
+      s = s.replace(/\s*\[ADD:[^\]]*\]/g, '');
+      var prev;
+      do { prev = s; s = s.replace(/^[\s.,;:·|/\\–—-]+/, '').replace(/[\s.,;:·|/\\–—-]+$/, ''); } while (s !== prev);
+      s = s.replace(/[ \t]{2,}/g, ' ');
+    }
+    return s.trim();
   }
+  function fmt(s) { var t = clean(s); return t ? esc(t) : ''; }
+  function blank(s) { return clean(s) === ''; }
   var groups = (C.vehicle && C.vehicle.specGroups) || [];
   var host = document.getElementById('tables');
   host.innerHTML = groups.map(function (g) {
-    return '<div><h2>' + fmt(g.title) + '</h2><table><tbody>' +
-      g.rows.map(function (r) {
-        return '<tr><th scope="row">' + fmt(r[0]) + '</th><td>' + fmt(r[1]) + '</td></tr>';
-      }).join('') + '</tbody></table></div>';
+    var rows = (g.rows || []).filter(function (r) { return !blank(r[1]); }).map(function (r) {
+      return '<tr><th scope="row">' + fmt(r[0]) + '</th><td>' + fmt(r[1]) + '</td></tr>';
+    }).join('');
+    if (!rows) return '';
+    return '<div><h2>' + fmt(g.title) + '</h2><table><tbody>' + rows + '</tbody></table></div>';
   }).join('');
 
-  var team = (C.team && C.team.leadership) || [];
+  var team = ((C.team && C.team.leadership) || []).filter(function (p) { return !blank(p.name); });
   document.getElementById('team').innerHTML = team.map(function (p) {
     return '<tr><th scope="row">' + fmt(p.role) + '</th><td>' + fmt(p.name) + '</td></tr>';
   }).join('');
 
   var a = (C.team && C.team.academic) || {};
-  var sup = (C.team && C.team.supervision) || [];
+  var sup = ((C.team && C.team.supervision) || []).filter(function (s) { return !blank(s.name); });
   document.getElementById('sponsor').innerHTML =
-    '<tr><th scope="row">Academic sponsor</th><td>' + fmt(a.org) + '</td></tr>' +
-    '<tr><th scope="row">Department</th><td>' + fmt(a.department) + '</td></tr>' +
+    (blank(a.org) ? '' : '<tr><th scope="row">Academic sponsor</th><td>' + fmt(a.org) + '</td></tr>') +
+    (blank(a.department) ? '' : '<tr><th scope="row">Department</th><td>' + fmt(a.department) + '</td></tr>') +
     sup.map(function (s) { return '<tr><th scope="row">' + fmt(s.role) + '</th><td>' + fmt(s.name) + '</td></tr>'; }).join('');
 
-  if (C.contact && C.contact.email) {
+  if (C.contact && !blank(C.contact.email)) {
     document.getElementById('contact').innerHTML = fmt(C.contact.email);
+    document.getElementById('contact-row').hidden = false;
   }
 })();
 </script>

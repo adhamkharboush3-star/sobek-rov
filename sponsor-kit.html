@@ -94,6 +94,10 @@
   .ph { color: #9a5b06; border-bottom: 1px dashed #d6a94a; background: #fdf6e7; padding: 0 2px; }
   .page-break { page-break-before: always; break-before: page; }
 
+  table.tiers.no-fee th:nth-child(2),
+  table.tiers.no-fee td:nth-child(2) { display: none; }
+  table.tiers.no-fee th:nth-child(1) { width: 34%; }
+
   @media print {
     body { background: #fff; padding: 0; font-size: 9.8pt; }
     .bar { display: none !important; }
@@ -203,12 +207,14 @@
   </table>
 
   <h2>Current partners</h2>
-  <p style="margin:0;font-size:9pt" id="partners">Academic sponsor: <span class="ph">[ADD: confirm partner listing]</span>. Commercial partners appear here once confirmed.</p>
+  <p style="margin:0;font-size:9pt" id="partners" hidden></p>
 
-  <h2>Talk to the team</h2>
-  <div class="contact" id="contact"></div>
+  <div id="contact-block" hidden>
+    <h2>Talk to the team</h2>
+    <div class="contact" id="contact"></div>
+  </div>
 
-  <div class="callout" style="margin-top:14px">
+  <div class="callout" style="margin-top:14px" id="ask" hidden>
     <b>What we need from you</b>
     A one-line reply saying which tier interests you, and the name and logo file you want on the vehicle. We handle the rest: placement on the hull, credit in the technical report and the site, and a debrief at the end of the season.
   </div>
@@ -226,9 +232,20 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function fmt(s) {
-    return esc(s).replace(/\[ADD:[^\]]*\]/g, function (m) { return '<span class="ph">' + m + '</span>'; });
+  var PH_RE = /\[ADD:[^\]]*\]/;
+  function clean(s) {
+    if (s == null) return '';
+    s = String(s);
+    if (PH_RE.test(s)) {
+      s = s.replace(/\s*\[ADD:[^\]]*\]/g, '');
+      var prev;
+      do { prev = s; s = s.replace(/^[\s.,;:·|/\\–—-]+/, '').replace(/[\s.,;:·|/\\–—-]+$/, ''); } while (s !== prev);
+      s = s.replace(/[ \t]{2,}/g, ' ');
+    }
+    return s.trim();
   }
+  function fmt(s) { var t = clean(s); return t ? esc(t) : ''; }
+  function blank(s) { return clean(s) === ''; }
   var sp = C.sponsors || {};
 
   if (sp.intro) document.getElementById('lede').innerHTML = fmt(sp.intro);
@@ -244,6 +261,7 @@
     '[ADD: competitions entered this season]',
     '[ADD: audience or event footfall]'
   ];
+  reach = reach.filter(function (r) { return !blank(r); });
   document.getElementById('reach').innerHTML = reach.map(function (r) { return '<li>' + fmt(r) + '</li>'; }).join('');
 
   var tiers = sp.tiers || [];
@@ -252,7 +270,7 @@
       '<td><span class="tier-name">' + fmt(t.name) + '</span>' +
         (t.kicker ? '<span class="tier-kick">' + fmt(t.kicker) + '</span>' : '') +
         (t.focus ? '<p class="tier-focus">' + fmt(t.focus) + '</p>' : '') + '</td>' +
-      '<td><span class="tier-fee">' + fmt(t.fee) + '</span></td>' +
+      '<td>' + (blank(t.fee) ? '' : '<span class="tier-fee">' + fmt(t.fee) + '</span>') + '</td>' +
       '<td><ul class="tier-benefits">' + (t.benefits || []).map(function (b) { return '<li>' + fmt(b) + '</li>'; }).join('') + '</ul></td>' +
     '</tr>';
   }).join('');
@@ -260,15 +278,32 @@
   if (sp.note) document.getElementById('tierNote').innerHTML = fmt(sp.note);
 
   var c = C.contact || {};
+  var acad = (C.team && C.team.academic && C.team.academic.org) || '';
   var rows = [
-    ['Team email', c.email || '[ADD: team email]'],
-    ['Instagram', '[ADD: Instagram handle]'],
-    ['LinkedIn', '[ADD: LinkedIn page]'],
-    ['Academic sponsor', (C.team && C.team.academic && C.team.academic.org) || '[ADD: academic sponsor]']
-  ];
+    ['Team email', c.email || ''],
+    ['Instagram', ''],
+    ['LinkedIn', '']
+  ].filter(function (r) { return !blank(r[1]); });
   document.getElementById('contact').innerHTML = rows.map(function (r) {
     return '<div><span class="lbl">' + esc(r[0]) + '</span>' + fmt(r[1]) + '</div>';
   }).join('');
+  if (rows.length) {
+    document.getElementById('contact-block').hidden = false;
+    document.getElementById('ask').hidden = false;
+  }
+
+  // no contribution figures yet: the column goes away instead of standing empty
+  var tierTable = document.querySelector('table.tiers');
+  if (tierTable) {
+    var anyFee = tiers.some(function (t) { return !blank(t.fee); });
+    if (!anyFee) tierTable.classList.add('no-fee');
+  }
+
+  if (!blank(acad)) {
+    var partners = document.getElementById('partners');
+    partners.innerHTML = 'Academic sponsor: ' + fmt(acad) + '.';
+    partners.hidden = false;
+  }
 })();
 </script>
 </body>

@@ -53,7 +53,7 @@
         <li><a href="index.html" data-nav="index">Home</a></li>
         <li><a href="engineering.html" data-nav="engineering">Engineering</a></li>
         <li><a href="testing.html" data-nav="testing">Testing</a></li>
-        <li><a href="gallery.html" data-nav="gallery">Gallery</a></li>
+        <li data-gallery-nav><a href="gallery.html" data-nav="gallery">Gallery</a></li>
         <li><a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors</a></li>
       </ul>
     </nav>
@@ -76,7 +76,7 @@
   <a href="index.html" data-nav="index">Home <span>01</span></a>
   <a href="engineering.html" data-nav="engineering">Engineering <span>02</span></a>
   <a href="testing.html" data-nav="testing">Testing <span>03</span></a>
-  <a href="gallery.html" data-nav="gallery">Gallery <span>04</span></a>
+  <a href="gallery.html" data-nav="gallery" data-gallery-nav>Gallery <span>04</span></a>
   <a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors <span>05</span></a>
   <a class="btn btn--ghost" href="team-sponsors.html#sponsor">Sponsor SOBEK</a>
 </div>
@@ -110,7 +110,6 @@
               <tr><th scope="row">Trim validation</th><td>Passed, first attempt</td></tr>
               <tr><th scope="row">Tested depth</th><td>30 m</td></tr>
               <tr><th scope="row">Housing</th><td>Dual flange, silicone gaskets, 16 M4 stainless bolts</td></tr>
-              <tr><th scope="row">Test log</th><td>[ADD: link to test log or dataset]</td></tr>
             </tbody>
           </table>
         </div>
@@ -123,7 +122,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Test campaign</p>
         <h2>How the vehicle is proven</h2>
-        <p class="lead">Each stage has to pass before the next one starts. Dates and measured numbers are left as placeholders until the team confirms them.</p>
+        <p class="lead">Each stage has to pass before the next one starts.</p>
       </div>
       <div class="timeline" data-render="testing-checkpoints"></div>
     </div>
@@ -187,7 +186,7 @@
       <ul>
         <li><a href="engineering.html">Engineering</a></li>
         <li><a href="testing.html">Testing</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
+        <li data-gallery-nav><a href="gallery.html">Gallery</a></li>
         <li><a href="assets/sobek-rov-spec-sheet.pdf" download>Spec sheet (PDF)</a></li>
         <li><a href="sponsor-kit.html">Sponsorship kit</a></li>
         <li><a href="assets/sobek-sponsor-kit.pdf" download>Sponsorship kit (PDF)</a></li>
@@ -202,7 +201,7 @@
         <li><a href="team-sponsors.html#contact">Contact</a></li>
       </ul>
     </div>
-    <div class="footer">
+    <div class="footer" data-contact-col>
       <h4>Direct contact</h4>
       <div class="contact-list" data-render="contact-links"></div>
     </div>

@@ -2261,3 +2261,27 @@ table.cmp tbody td:nth-child(2) { border-left: 1px solid var(--line-cyan); }
     color: var(--muted);
   }
 }
+
+
+/* 26 ------------------------------------------------- missing content */
+/* Anything without data is removed from the page, not left as a shell. */
+[hidden] { display: none !important; }
+
+.gallery-empty {
+  max-width: 46ch;
+  padding: 22px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+table.cmp.cmp--single tbody td::before { display: none; }
+table.cmp.cmp--single tbody td { padding-top: 12px; }
+
+/* footer without a contact column closes up instead of leaving a gap */
+.footer__grid.footer__grid--no-contact { grid-template-columns: 1.6fr 1fr 1fr; }
+@media (max-width: 860px) {
+  .footer__grid.footer__grid--no-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .footer__grid.footer__grid--no-contact { grid-template-columns: 1fr; }
+}

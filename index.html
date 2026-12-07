@@ -55,7 +55,7 @@
         <li><a href="index.html" data-nav="index">Home</a></li>
         <li><a href="engineering.html" data-nav="engineering">Engineering</a></li>
         <li><a href="testing.html" data-nav="testing">Testing</a></li>
-        <li><a href="gallery.html" data-nav="gallery">Gallery</a></li>
+        <li data-gallery-nav><a href="gallery.html" data-nav="gallery">Gallery</a></li>
         <li><a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors</a></li>
       </ul>
     </nav>
@@ -78,7 +78,7 @@
   <a href="index.html" data-nav="index">Home <span>01</span></a>
   <a href="engineering.html" data-nav="engineering">Engineering <span>02</span></a>
   <a href="testing.html" data-nav="testing">Testing <span>03</span></a>
-  <a href="gallery.html" data-nav="gallery">Gallery <span>04</span></a>
+  <a href="gallery.html" data-nav="gallery" data-gallery-nav>Gallery <span>04</span></a>
   <a href="team-sponsors.html" data-nav="team">Team &amp; Sponsors <span>05</span></a>
   <a class="btn btn--ghost" href="team-sponsors.html#sponsor">Sponsor SOBEK</a>
 </div>
@@ -215,7 +215,7 @@
         <p class="lead">SOBEK competes in the MATE ROV Explorer and Ranger classes and in RoboBoat. The Explorer vehicle is the flagship: it carries the deepest mission set and the most engineering hours.</p>
       </div>
       <div class="grid grid--3" data-render="competitions"></div>
-      <p class="mt-m"><a class="link-arrow" href="#compare">Compare all three vehicles
+      <p class="mt-m"><a class="link-arrow" href="#compare">Compare the vehicles
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </section>
@@ -225,11 +225,10 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Comparison</p>
-        <h2>Explorer, Ranger and RoboBoat side by side</h2>
+        <h2>Vehicle comparison</h2>
         <p data-comparison-intro></p>
       </div>
       <div data-render="comparison"></div>
-      <p class="note mt-m">Explorer figures are confirmed. Ranger and RoboBoat cells are placeholders until the team fills them in <span class="mono">js/content.js</span>.</p>
     </div>
   </section>
 
@@ -272,7 +271,7 @@
       <ul>
         <li><a href="engineering.html">Engineering</a></li>
         <li><a href="testing.html">Testing</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
+        <li data-gallery-nav><a href="gallery.html">Gallery</a></li>
         <li><a href="assets/sobek-rov-spec-sheet.pdf" download>Spec sheet (PDF)</a></li>
         <li><a href="sponsor-kit.html">Sponsorship kit</a></li>
         <li><a href="assets/sobek-sponsor-kit.pdf" download>Sponsorship kit (PDF)</a></li>
@@ -287,7 +286,7 @@
         <li><a href="team-sponsors.html#contact">Contact</a></li>
       </ul>
     </div>
-    <div class="footer">
+    <div class="footer" data-contact-col>
       <h4>Direct contact</h4>
       <div class="contact-list" data-render="contact-links"></div>
     </div>

@@ -8,8 +8,8 @@
 
    Anything still unknown is written as a bracketed placeholder, e.g.
    "[ADD: team email]". Search this file for "[ADD:" to find every one of
-   them. Placeholders render in amber on the site so they are impossible to
-   miss, and they disappear the moment you replace the text.
+   them. A placeholder or an empty string renders as nothing on the site, so
+   nothing half-finished reaches a visitor. Fill a value in and it appears.
 
    Full placeholder list (also in README.md):
      1. contact.email / contact.links[].value      - email, social handles
@@ -228,7 +228,7 @@ window.SOBEK = {
   /* -------------------------------------------------- comparison table */
   /* Only the Explorer column is real. Fill the rest in as the data lands. */
   comparison: {
-    intro: 'One table, three competitions. The Explorer column is the current flagship vehicle; Ranger and RoboBoat are filled in as the team confirms them.',
+    intro: '',
     columns: ['MATE ROV Explorer', 'MATE ROV Ranger', 'RoboBoat'],
     rows: [
       { label: 'Class / role', values: ['Explorer class, flagship intervention ROV', '[ADD: Ranger class role]', '[ADD: autonomous surface vessel role]'] },
@@ -273,7 +273,7 @@ window.SOBEK = {
   /* ------------------------------------------------------------ sponsors */
   sponsors: {
     intro: 'Sponsorship pays for the hardware that turns a design on a screen into a vehicle that survives a pool. Every contribution is spent on parts, machining and getting the team to the competition.',
-    note: 'Tier benefits below are the team\'s starting position - [ADD: confirm the final tier structure and benefits with the team].',
+    note: '',
     funds: [
       'Thrusters and drive electronics',
       'Machining of the Ertalon structure and flanges',

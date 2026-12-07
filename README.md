@@ -27,17 +27,30 @@ Open **`js/content.js`**. Every editable string is in one object: vehicle specs,
 subsystems, competitions, team, sponsors, testing notes, gallery slots, contact
 links.
 
-Anything the team has not confirmed is written as a bracketed placeholder:
+Anything the team has not confirmed is left as a bracketed note:
 
 ```
 '[ADD: team email]'
 ```
 
-Placeholders render as amber chips on the site, so nothing half-finished can slip
-through unnoticed. Search the file for `[ADD:` to find them all. Replace the text
-and the chip disappears.
+**A missing value renders as nothing at all.** Empty strings and `[ADD: ...]`
+notes are both treated as "no data": no placeholder chip, no dash, no empty box,
+nothing a visitor can see. Search the file for `[ADD:` to find every gap, then
+replace the text and it appears on the site.
 
-Placeholders currently in the site:
+Blocks that lose all their data hide themselves rather than standing empty:
+
+- a spec row with no value is left out of the table
+- a comparison column only appears once at least half its cells have data
+- a sponsor tier with no fee shows the tier without the fee line
+- with no photos or videos the gallery page shows one plain line and the Gallery
+  link is hidden in the header nav, the drawer and the footer until a photo is added
+- with no contact details the contact section, the footer contact column and the
+  links pointing at them are removed
+- the PDFs (`spec-sheet.html`, `sponsor-kit.html`) follow the same rules, so
+  regenerate them after filling data in
+
+Gaps still in the file:
 
 | Where | What |
 | --- | --- |
@@ -113,8 +126,8 @@ Pages, cPanel). Nothing needs configuring. All paths are relative.
 ## Theme, comparison and sponsor kit (latest)
 
 - **Light theme is the default.** White page, `#0077B6` for structure and body-tinted text, `#38BDF8` only for fills, borders and chips. The header toggle (moon / sun, left of "Sponsor SOBEK") switches to the original dark theme and remembers the choice in `localStorage['sobek-theme']`. The 3D viewer rebuilds its background, grid, ground, fog, lights and material on every toggle (`js/stl-viewer.js`, `applyTheme`).
-- **Comparison table** lives in its own section on `index.html` (`#compare`). Rows are in `js/content.js` under `comparison`. Explorer is real data; Ranger and RoboBoat are `[ADD: ...]` placeholders. At 720px and below the table stacks into one card per spec row.
-- **Sponsor kit**: `sponsor-kit.html` (print-optimised, two A4 pages) and `assets/sobek-sponsor-kit.pdf`. Linked from the index sponsor band, every page footer, and the sponsorship section of `team-sponsors.html`. Fees, partner names and reach figures are `[ADD: ...]` in `js/content.js`.
+- **Comparison table** lives in its own section on `index.html` (`#compare`). Rows are in `js/content.js` under `comparison`. Explorer is real data; the Ranger and RoboBoat columns stay hidden until at least half their cells are filled in. At 720px and below the table stacks into one card per spec row.
+- **Sponsor kit**: `sponsor-kit.html` (print-optimised, two A4 pages) and `assets/sobek-sponsor-kit.pdf`. Linked from the index sponsor band, every page footer, and the sponsorship section of `team-sponsors.html`. Fees, partner names and reach figures come from `js/content.js`; while they are empty those lines and columns simply do not appear.
 
 Regenerate the sponsor kit PDF after editing the page:
 
